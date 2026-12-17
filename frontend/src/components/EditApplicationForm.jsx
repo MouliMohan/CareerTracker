@@ -79,11 +79,11 @@ setError("");
 
         try {
             const payload = {
-                ...formData,
-                interviewDate: formData.interviewDate || null,
-                followUpDate: formData.followUpDate || null
-            };
-
+    ...formData,
+    salary: formData.salary ? `${formData.salary} LPA` : "",
+    interviewDate: formData.interviewDate || null,
+    followUpDate: formData.followUpDate || null
+};
             await API.put(`/applications/${application._id}`, payload);
             await onApplicationUpdated();
         } catch (err) {

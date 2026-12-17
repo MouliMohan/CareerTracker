@@ -46,6 +46,7 @@ function Dashboard() {
     useEffect(() => {
     setCurrentPage(1);
 }, [searchTerm, statusFilter, jobTypeFilter, sortOrder]);
+
 const handleExportCSV = () => {
     const headers = [
         "Company",
@@ -60,6 +61,16 @@ const handleExportCSV = () => {
         "Follow-up Date",
         "Notes"
     ];
+
+    const escapeCsvValue = (value) => {
+        let text = String(value ?? "");
+
+        if (/^[\s]*[=+\-@]/.test(text)) {
+            text = `'${text}`;
+        }
+
+        return `"${text.replace(/"/g, '""')}"`;
+    };
 
     const rows = applications.map((app) => [
         app.company,
@@ -80,9 +91,7 @@ const handleExportCSV = () => {
         ...rows
     ]
         .map((row) =>
-            row.map((value) =>
-                `"${String(value || "").replace(/"/g, '""')}"`
-            ).join(",")
+            row.map(escapeCsvValue).join(",")
         )
         .join("\n");
 
@@ -97,8 +106,9 @@ const handleExportCSV = () => {
     link.download = "CareerTrack_Applications.csv";
     link.click();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 0);
 };
+
 
     const stats = [
         { title: "Total Applications", value: applications.length, icon: "▦", className: "stat-total" },
@@ -179,6 +189,11 @@ const sortedApplications = [...filteredApplications].sort((a, b) => {
 const totalPages = Math.ceil(
     sortedApplications.length / itemsPerPage
 );
+useEffect(() => {
+    if (currentPage > totalPages) {
+        setCurrentPage(Math.max(1, totalPages));
+    }
+}, [currentPage, totalPages]);
 
 const startIndex = (currentPage - 1) * itemsPerPage;
 
@@ -186,9 +201,9 @@ const paginatedApplications = sortedApplications.slice(
     startIndex,
     startIndex + itemsPerPage
 );
-    if (loading) {
-        return <div className="empty-state">Loading CareerTrack...</div>;
-    }
+    if (loading && applications.length === 0) {
+    return <div className="empty-state">Loading CareerTrack...</div>;
+}
     if (error) {
     return (
         <div className="error-message">
@@ -283,6 +298,7 @@ const paginatedApplications = sortedApplications.slice(
                 )}
                 {editingApplication && (
     <EditApplicationForm
+        key={editingApplication._id}
         application={editingApplication}
         onApplicationUpdated={async () => {
             await fetchApplications();
@@ -393,6 +409,7 @@ const paginatedApplications = sortedApplications.slice(
                                         <th>Job Type</th>
                                         <th>Status</th>
                                         <th>Salary</th>
+                                        <th>Actions</th>
                                     </tr>
                                 </thead>
 
@@ -425,18 +442,19 @@ const paginatedApplications = sortedApplications.slice(
     <td>{app.salary || "—"}</td>
     <td>
         <button
+    className="view-button"
+    onClick={() => setViewingApplication(app)}
+>
+    View
+</button>
+
+<button
     className="edit-button"
     onClick={() => {
         setShowForm(false);
         setEditingApplication(app);
     }}
 >
-    <button
-    className="view-button"
-    onClick={() => setViewingApplication(app)}
->
-    View
-</button>
     Edit
 </button>
         <button
