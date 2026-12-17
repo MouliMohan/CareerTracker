@@ -131,7 +131,32 @@ AI tools were used as development assistance for understanding concepts, debuggi
 
 ## Code0 Development Experience
 
-*This section will be updated with 3–5 genuine Code0 activities, including the task performed, how Code0 helped, independent verification, and the outcome.*
+## Code0 Development Experience
+
+Code0 was used as an AI-assisted development tool during the development and quality review of CareerTrack. Its suggestions were reviewed, independently verified, and selectively implemented.
+
+### Activity 1: Project Architecture Analysis
+
+- **Task:** Asked Code0 to analyze the existing MERN project architecture and explain the frontend-to-backend data flow.
+- **How Code0 helped:** Identified the responsibilities of React components, Axios services, Express routes, controllers, Mongoose models, and MongoDB.
+- **Independent verification:** Reviewed the actual project files and traced the job application creation workflow.
+- **Outcome:** Improved understanding of the application architecture and data flow.
+
+### Activity 2: Backend Security and Code Quality Review
+
+- **Task:** Asked Code0 to review backend APIs, validation, duplicate prevention, and error handling.
+- **How Code0 helped:** Identified issues involving regex matching, partial update duplicate checks, invalid dates, error responses, and job URL validation.
+- **Independent verification:** Reproduced relevant cases using Postman and checked the API responses.
+- **Outcome:** Improved duplicate detection, date validation, URL validation, and backend error handling. Verified successful and unsuccessful API responses.
+
+### Activity 3: Frontend Code Quality Review
+
+- **Task:** Asked Code0 to review React components, dashboard state management, forms, pagination, CSV export, and API configuration.
+- **How Code0 helped:** Identified issues involving nested buttons, stale pagination, salary formatting, CSV formula injection, loading behavior, table headers, edit form state, and hard-coded API URLs.
+- **Independent verification:** Reviewed the affected source files, implemented the selected fixes, and tested the main frontend workflows in the browser.
+- **Outcome:** Improved dashboard reliability, form consistency, CSV export safety, and frontend maintainability.
+
+**Overall Experience:** Code0 helped identify potential defects and provided implementation suggestions. All selected changes were reviewed and tested by me before being committed to the GitHub repository.
 
 ## Screenshots
 
