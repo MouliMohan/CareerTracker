@@ -24,7 +24,7 @@ CareerTrack is a MERN stack web application that helps users organize, track, an
 - Vite
 - Axios
 - Chart.js
-- React Chart.js 2
+- react Chart.js 2
 - CSS
 
 **Backend**
